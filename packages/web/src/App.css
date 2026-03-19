@@ -1,0 +1,27 @@
+input[type="checkbox"] {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.habit-element {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.calendar {
+  margin: 1rem;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(7, 1fr);
+  grid-template-columns: repeat(auto-fit, 0.75rem);
+  gap: 4px;
+}
+
+.calendar-item {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: #ccc;
+  border-radius: 2px;
+  /* border: 1px solid red; */
+}
