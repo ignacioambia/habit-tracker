@@ -23,5 +23,7 @@ input[type="checkbox"] {
   height: 0.75rem;
   background-color: #ccc;
   border-radius: 2px;
+  border: none;
+  outline: none;
   /* border: 1px solid red; */
 }

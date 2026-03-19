@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import './App.css';
 import axios from 'axios';
+import { useEffect } from 'react';
+import { DateTime } from 'luxon';
 
 const habitsList = [
   "Go to the gym at 6am",
@@ -14,6 +16,14 @@ const habitsList = [
 
 function App() {
   const [checked, setChecked] = useState<{ [key: string]: boolean }>({});
+  const [days, setDays] = useState<{ date: string, grade: number }[]>([]);
+
+  useEffect(() => {
+    axios.get('http://localhost:3001/habits').then(response => {
+      console.log('Fetched habits:', response.data);
+      setDays(response.data);
+    });
+  }, []);
 
   const handleCheckboxChange = (habit: string) => {
     setChecked(prev => ({
@@ -24,15 +34,13 @@ function App() {
 
   const saveInformation = () => {
     const checkedHabits = habitsList.map(habit => ({ habit, checked: !!checked[habit] }));
-    axios.post('http://localhost:3001/daily', { habits: checkedHabits });
+    axios.post('http://localhost:3001/habits', { habits: checkedHabits });
   };
-
-  const elements = Array.from({ length: 365 }).fill(0);
 
   return (
     <div>
       <div className='calendar'>
-        {elements.map((_, i) => <div key={i} className='calendar-item'></div>)}
+        {days.map((day, i) => <button key={i} className='calendar-item' title={`Date: ${DateTime.fromISO(day.date).toFormat('dd MMM yy')}, Grade: ${day.grade}`}></button>)}
       </div>
       {habitsList.map(habit => (
         <label className='habit-element' key={habit}>
